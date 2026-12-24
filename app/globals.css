@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf7ef;
+  --color-eggshell: #fffdf7;
+  --color-forest: #234b35;
+  --color-forest-dark: #183a28;
+  --color-fresh: #6b9460;
+  --color-fresh-light: #e7efe0;
+  --color-brown: #8c694a;
+  --color-charcoal: #242824;
+  --font-sans: var(--font-manrope), ui-sans-system, system-ui, "Segoe UI", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-cream); color: var(--color-charcoal); }
+::selection { background: #6b9460; color: #fff; }
