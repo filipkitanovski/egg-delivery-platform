@@ -30,7 +30,12 @@ create trigger trg_profiles_updated_at before update on public.profiles
 create or replace function public.prevent_role_escalation()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  if new.role is distinct from old.role and not public.is_admin(auth.uid()) then
+  -- Block self-escalation from browser/user sessions (auth.uid() set via PostgREST).
+  -- auth.uid() is null only for trusted direct connections (SQL Editor / postgres /
+  -- service_role), which are also the bootstrap path for the first admin.
+  if new.role is distinct from old.role
+     and auth.uid() is not null
+     and not public.is_admin(auth.uid()) then
     raise exception 'Немате дозвола да ја менувате улогата.' using errcode = '42501';
   end if;
   return new;
